@@ -1,0 +1,70 @@
+/* Readmunity. Estilo visual.
+Cozy, literario, vintage
+*/
+/*Colores principales*/
+:root {
+    --Crema: #F3E9DC;
+    --beige: #D9BFA3;
+    --terracota: #B88970;
+    --salvia: #89947A;
+    --cafe: #514239;
+    --burgundy: #632D3E;
+    --vino: #814858;
+    --rosa-empolvado: #A87880;
+
+}
+/*Estilos generales*/
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color:var(--crema);
+    color: var(--cafe);
+    margin: 0;
+    padding: 0;
+}
+/*Cabecera*/
+header {
+    padding: 25px 7%;
+    border-bottom: 1px solid var(--beige);
+}
+/*Logotipo*/
+.logo {
+    color: var(--burgundy);
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+/*Portada principal*/
+main {
+    padding: 100px 20px;
+}
+/*Sección de bienvenida*/
+.bienvenida {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+/*Texto pequeño superior*/
+.subtitulo {
+    color: var(--salvia);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+/*Título principal*/
+h1 {
+    color: var(--burgundy);
+    font-size: 48px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+/*Descripción*/
+.descripcion {
+    color: var(--cafe);
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
