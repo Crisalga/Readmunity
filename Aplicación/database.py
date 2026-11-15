@@ -9,6 +9,6 @@ def conectar():
             database="readmunity"
         )
         return conexion
-    except mysql.connector.error as error:
+    except mysql.connector.Error as error:
         print("Error al conectar con MySQL:", error)
         return None

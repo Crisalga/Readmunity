@@ -68,3 +68,106 @@ h1 {
     max-width: 600px;
     margin: 0 auto;
 }
+
+/* Página de registro */
+.contenedor-registro {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.tarjeta-registro {
+    background-color: #fffaf5;
+    width: 100%;
+    max-width: 460px;
+    padding: 45px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(81, 66, 57, 0.10);
+    box-sizing: border-box;
+}
+
+.volver-inicio:hover {
+    color: var(--burgundy);
+    text-decoration: underline;
+}
+
+.tarjeta-registro {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.campo {
+    margin-bottom: 22px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--beige);
+    border-radius: 6px;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: var(--vino);
+}
+
+.boton-registro {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--burgundy);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.boton-registro:hover {
+    background-color: var(--vino);
+}
+
+.texto-login {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.texto-login a {
+    color: var(--burgundy);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.mensaje-error {
+    background-color: #f8e4e4;
+    color: #8b3030;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.mensaje-exito {
+    background-color: #e6eddf;
+    color: #49613d;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
