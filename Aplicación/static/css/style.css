@@ -70,13 +70,104 @@ h1 {
 }
 
 /* Página de registro */
+
+
 .contenedor-registro {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px 20px;
+    flex-direction: column;
+    background-color: var(--crema);
+}
+
+.contenedor-registro h1 {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.contenedor-registro > p{
+    color: var(--cafe);
+    text-align: center;
+    margin-bottom: 25px;
+}
+/*Formulario de acceso y registro */
+.contenedor-registro form {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(81, 66, 57, 0.12);
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/*Etiquetas*/
+.contenedor-registro form label {
+    color: var(--cafe);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/*Campos de texto*/
+.contenedor-registro form input {
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid var(--beige);
+    border-radius: 9px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    outline: none;
+}
+
+/*Efecto al seleccionar un campo*/
+.contenedor-registro form input:focus {
+    border-color: var(--vino);
+    box-shadow: 0 0 5px rgba(129, 72, 88, 0.2);
+}
+
+/*Botones de registro e inicio de sesión */
+.contenedor-registro form button {
+    background-color: var(--burgundy);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contenedor-registro form button:hover {
+    background-color: var(--vino);
+}
+
+/*Enlaces de registro e inicio de sesión*/
+.contenedor-registro a {
+    color: var(--vino);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contenedor-registro a:hover {
+    color: var(--burgundy);
+    text-decoration: underline;
+}
+
+/*Mensajes de error*/
+.mensaje-error {
+    color: #a83232;
+    background-color: #fbeaea;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 18px;
 }
 
 .tarjeta-registro {

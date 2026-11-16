@@ -1,7 +1,8 @@
-from flask import Flask, render_template, request
-from werkzeug.security import generate_password_hash
+from flask import Flask, render_template, request, redirect, url_for, session
+from werkzeug.security import generate_password_hash, check_password_hash
 from database import conectar 
 app = Flask(__name__)
+app.secret_key = "clave_secreta_readmunity_desarrollo"
 
 @app.route("/")
 def inicio():
@@ -40,5 +41,30 @@ def registro():
             cursor.close()
             conexion.close()
     return render_template("registro.html")
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form["email"]
+        password = request.form["password"]
+        conexion = conectar()
+        if conexion is None:
+            return render_template("login.html", error="No se ha podido conectar con la base de datos.")
+        cursor = conexion.cursor()
+        try:
+            cursor.execute("""SELECT id_usuario, nombre_usuario, password FROM usuarios WHERE email = %s """, (email,))
+            usuario = cursor.fetchone()
+            if usuario and check_password_hash(usuario[2], password):
+                session["id_usuario"] = usuario[0]
+                session["nombre_usuario"] = usuario[1]
+                return redirect(url_for("inicio"))
+            return render_template("login.html", error="El correo electrónico o la contraseña no son correctos.")
+        finally:
+            cursor.close()
+            conexion.close()
+    return render_template("login.html")
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("inicio"))    
 if __name__=="__main__":
     app.run(debug=True)
