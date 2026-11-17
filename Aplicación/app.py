@@ -80,6 +80,29 @@ def clubes():
         return render_template("clubes.html", clubes=lista_clubes)
     finally:
         cursor.close()
-        conexion.close()   
+        conexion.close()
+
+@app.route("/crear-club", methods=["GET", "POST"])
+def crear_club():
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    if request.method == "POST":
+        nombre= request.form["nombre"].strip()
+        descripcion= request.form["descripcion"].strip()
+        tematica= request.form["tematica"].strip()
+        if not nombre or not tematica:
+            return render_template("crear_club.html", error="El nombre y la temática son obligatorios.")
+        conexion = conectar()
+        if conexion is None:
+            return render_template("crear_club.html", error="No se ha podido conectar con la base de datos.")
+        cursor = conexion.cursor()
+        try:
+            cursor.execute(""" INSERT INTO clubes (nombre, descripcion, tematica, id_creador) VALUES (%s, %s, %s, %s) """,(nombre, descripcion, tematica, session["id_usuario"]))
+            conexion.commit()
+            return redirect(url_for("clubes"))
+        finally:
+            cursor.close()
+            conexion.close()
+    return render_template("crear_club.html")                  
 if __name__=="__main__":
     app.run(debug=True)

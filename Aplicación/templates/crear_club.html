@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crea tu espacio de lectura | Readmunity</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <main class="pagina-crear-club">
+        <h1>Crea tu propio espacio de lectura</h1>
+        <p>Un lugar para reunir a personas que comparten tus gustos literarios.</p>
+        <form method="POST" action="{{url_for('crear_club')}}">
+            <label for="nombre">Nombre del club</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                maxlength="100"
+                required>
+            <label for="descripcion">Descripción</label>
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="4"
+            ></textarea>
+            <label for="tematica">Temática</label>
+            <input
+                type="text"
+                id="tematica"
+                name="tematica"
+                maxlength="100"
+                required>
+            <button type="submit">Crear tu madriguera</button>            
+        {% if mensaje %}
+            <p class="mensaje-exito">{{ mensaje }}</p>
+        {% endif %}
+        
+        {% if error %}
+            <p class="mensaje-error">{{ error }}</p>
+        {% endif %}    
+        </form>
+    </main>
+</body>
+</html>

@@ -73,8 +73,14 @@ h1 {
 
 
 .contenedor-registro {
+    display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
     background-color: var(--crema);
+    padding: 30px 20px;
+    box-sizing: border-box;
 }
 
 .contenedor-registro h1 {
@@ -325,4 +331,75 @@ h1 {
     color: var(--vino);
     font-weight: bold;
     text-decoration: none;
+}
+
+/*Página de creación de clubes*/
+.pagina-crear-club {
+    min-height: 100vh;
+    padding: 50px 8%;
+    background-color: var(--crema);
+    box-sizing: border-box;
+}
+
+.pagina-crear-club h1 {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 12px;
+}
+
+.pagina-crear-club >p {
+    color: var(--cafe);
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.pagina-crear-club form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid var(--beige);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(81, 66, 57, 0.08);
+}
+
+.pagina-crear-club label {
+    display: block;
+    color: var(--burgundy);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.pagina-crear-club input,
+.pagina-crear-club textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--beige);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.pagina-crear-club textarea {
+    resize: vertical;
+}
+
+.pagina-crear-club button {
+    display: block;
+    margin: 10px auto 0;
+    padding: 12px 28px;
+    background-color: var(--burgundy);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.pagina-crear-club button:hover {
+    background-color: var(--vino);
 }

@@ -20,6 +20,7 @@
             {% if session.get("id_usuario") %}
                 <p>¡Hola, {{ session.get("nombre_usuario") }}! Qué bien que estás de vuelta.</p>
                 <a href="{{url_for('clubes')}}">Descubre los clubes</a>
+                <a href="{{url_for('crear_club')}}">Crea tu espacio de lectura</a>
                 <a href="{{url_for('logout')}}">Cerrar sesión</a>
             {% else %}
                 <p>Un espacio para compartir tu pasión por la lectura.</p>
