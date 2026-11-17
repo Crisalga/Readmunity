@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clubes de lectura | Readmunity</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <main class="pagina-clubes">
+        <h1>Descubre nuestros clubes de lectura</h1>
+        <p>Encuentra un lugar para compartir tus historias favoritas</p>
+        <section class="lista-clubes">
+            <!--Aquí se mostrarán los clubes procedentes de MySQL-->
+            {% if error %}
+                <p class="mensaje-error">{{ error }}</p>
+            {% elif clubes %}
+                {% for club in clubes %}
+                    <article class="tarjeta-club">
+                        <h2>{{ club.nombre }}</h2>
+                        <p><strong>Temática:</strong> {{ club.tematica }}</p>
+                        <p><strong>Miembros:</strong> {{ club.numero_miembros }}</p>
+                        <p>{{ club.descripcion }}</p>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>Todavía no hay clubes disponibles.</p>
+            {% endif %}                
+        </section>
+        <a href="{{url_for('inicio')}}">Volver al inicio</a>
+    </main>    
+</body>
+</html>

@@ -262,3 +262,67 @@ h1 {
     border-radius: 6px;
     font-size: 14px;
 }
+
+/*Página de clubes*/
+.pagina-clubes {
+    min-height: 100vh;
+    padding: 50px 8%;
+    background-color: var(--crema);
+    box-sizing: border-box;
+}
+
+.pagina-clubes >h1 {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 12px;
+}
+
+.pagina-clubes >p {
+    color: var(--cafe);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/*Lista de clubes*/
+.lista-clubes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/*Tarjetas individuales*/
+.tarjeta-club {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--beige);
+    box-shadow: 0 4px 15px rgba(81, 66, 57, 0.08);
+}
+
+.tarjeta-club h2 {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    margin-top: 0;
+}
+
+.tarjeta-club p {
+    color: var(--cafe);
+    line-height: 1.6;
+}
+
+.tarjeta-club strong {
+    color: var(--vino);
+}
+
+.pagina-clubes >a {
+    display: block;
+    width: fit-content;
+    margin: 40px auto 0;
+    color: var(--vino);
+    font-weight: bold;
+    text-decoration: none;
+}

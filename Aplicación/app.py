@@ -65,6 +65,21 @@ def login():
 @app.route("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("inicio"))    
+    return redirect(url_for("inicio")) 
+
+@app.route("/clubes")
+def clubes():
+    conexion = conectar()
+
+    if conexion is None:
+        return render_template("clubes.html", clubes=[], error="No se ha podido conectar con la base de datos.")
+    cursor = conexion.cursor(dictionary=True)
+    try:
+        cursor.execute(""" SELECT c.id_club, c.nombre, c.descripcion, c.tematica, COUNT(m.id_miembro) AS numero_miembros FROM clubes c LEFT JOIN miembros m ON c.id_club = m.id_club GROUP BY c.id_club, c.nombre, c.descripcion, c.tematica ORDER BY c.nombre """)
+        lista_clubes = cursor.fetchall()
+        return render_template("clubes.html", clubes=lista_clubes)
+    finally:
+        cursor.close()
+        conexion.close()   
 if __name__=="__main__":
     app.run(debug=True)
