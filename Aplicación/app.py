@@ -75,7 +75,7 @@ def clubes():
         return render_template("clubes.html", clubes=[], error="No se ha podido conectar con la base de datos.")
     cursor = conexion.cursor(dictionary=True)
     try:
-        cursor.execute(""" SELECT c.id_club, c.nombre, c.descripcion, c.tematica, COUNT(m.id_miembro) AS numero_miembros FROM clubes c LEFT JOIN miembros m ON c.id_club = m.id_club GROUP BY c.id_club, c.nombre, c.descripcion, c.tematica ORDER BY c.nombre """)
+        cursor.execute(""" SELECT c.id_club, c.id_creador, c.nombre, c.descripcion, c.tematica, COUNT(DISTINCT m.id_miembro) AS numero_miembros, s.estado AS estado_solicitud FROM clubes c LEFT JOIN miembros m ON c.id_club = m.id_club LEFT JOIN solicitudes s ON c.id_club = s.id_club AND s.id_usuario = %s GROUP BY c.id_club, c.id_creador, c.nombre, c.descripcion, c.tematica, s.estado ORDER BY c.nombre """, (session.get("id_usuario"),))
         lista_clubes = cursor.fetchall()
         return render_template("clubes.html", clubes=lista_clubes)
     finally:
@@ -103,6 +103,33 @@ def crear_club():
         finally:
             cursor.close()
             conexion.close()
-    return render_template("crear_club.html")                  
+            
+    return render_template("crear_club.html")   
+
+@app.route("/solicitar-unirse/<int:id_club>", methods=["POST"])
+def solicitar_unirse(id_club):
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    conexion = conectar()
+    if conexion is None:
+        return redirect(url_for("clubes"))
+    cursor = conexion.cursor()
+
+    try:
+        cursor.execute("SELECT id_creador FROM clubes WHERE id_club = %s", (id_club,))
+        club = cursor.fetchone()
+        if club is None:
+            return redirect(url_for("clubes"))
+        if club[0] == session["id_usuario"]:
+            return redirect(url_for("clubes"))
+        cursor.execute(""" SELECT id_solicitud, estado FROM solicitudes WHERE id_usuario = %s AND id_club = %s """, (session["id_usuario"], id_club))
+        solicitud = cursor.fetchone()
+        if solicitud is None:
+            cursor.execute(""" INSERT INTO solicitudes (id_usuario, id_club) VALUES (%s, %s) """, (session["id_usuario"], id_club))
+            conexion.commit()
+        return redirect(url_for("clubes"))
+    finally:
+        cursor.close()
+        conexion.close()                   
 if __name__=="__main__":
     app.run(debug=True)

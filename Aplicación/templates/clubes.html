@@ -21,6 +21,28 @@
                         <p><strong>Temática:</strong> {{ club.tematica }}</p>
                         <p><strong>Miembros:</strong> {{ club.numero_miembros }}</p>
                         <p>{{ club.descripcion }}</p>
+            {% if session.get("id_usuario") %}
+                {% if session.get("id_usuario") != club.id_creador %}
+                    {% if club.estado_solicitud == 'pendiente' %}
+                        <p class="estado-solicitud estado-pendiente">Esperando aprobación</p>
+                    {% elif club.estado_solicitud == 'aceptada' %}
+                        <p class="estado-solicitud estado-aceptada">¡Bienvenido/a a esta madriguera lectora! Tenemos café, té y mantas esperando.</p>
+                    {% elif club.estado_solicitud == 'rechazada' %}
+                        <p class="estado-solicitud estado-rechazada">Lo siento, tu solicitud ha sido rechazada</p>
+                    {% else %}
+                        <form method="POST" action="{{url_for('solicitar_unirse', id_club=club.id_club )}}">
+                            <button type="submit" class="boton-solicitar">Quiero unirme</button>
+                        </form>
+                        
+                    {% endif %} 
+                {% endif %} 
+            {% else %}
+                <p class="mensaje-iniciar-sesion">
+                    Inicia sesión para poder unirte a los clubes.
+                </p>                                                
+
+            {% endif %}              
+
                     </article>
                 {% endfor %}
             {% else %}

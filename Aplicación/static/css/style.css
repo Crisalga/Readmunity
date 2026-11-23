@@ -403,3 +403,64 @@ h1 {
 .pagina-crear-club button:hover {
     background-color: var(--vino);
 }
+
+/*Estados de las solicitudes de unión */
+.estado-solicitud {
+    display: inline-block;
+    width: fit-content;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+/*Solicitud pendiente: ocre */
+.estado-pendiente {
+    background-color: #b88945;
+    color: #ffffff;
+}
+
+/*Solicitud aceptada: verde salvia */
+.estado-aceptada {
+    background-color: #89947A;
+    color: #ffffff;
+}
+
+/*Solicitud rechazada*/
+.estado-rechazada {
+    background-color: #e5e5e5;
+    color: #514239;
+}
+
+/*Botón para solicitar unirse */
+.boton-solicitar {
+    background-color: #632d3e;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 22px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3 ease;
+}
+
+.boton-solicitar:hover {
+    background-color: #814858;
+    transform: translateY(-2px);
+}
+
+/*Mensaje para visitantes de los clubes*/
+.tarjeta-club .mensaje-iniciar-sesion {
+    display: inline-block;
+    background-color: #632d3e;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
