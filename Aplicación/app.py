@@ -130,6 +130,70 @@ def solicitar_unirse(id_club):
         return redirect(url_for("clubes"))
     finally:
         cursor.close()
-        conexion.close()                   
+        conexion.close()
+@app.route("/gestionar-solicitudes/<int:id_club>")
+def gestionar_solicitudes(id_club):
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    conexion = conectar()
+    if conexion is None:
+        return redirect(url_for("clubes"))
+    cursor = conexion.cursor(dictionary=True)
+    try:
+        cursor.execute(""" SELECT id_creador FROM clubes WHERE id_club = %s """, (id_club,))
+        club = cursor.fetchone()
+        if club is None or club["id_creador"] != session["id_usuario"]:
+            return redirect(url_for("clubes"))
+        cursor.execute(""" SELECT s.id_solicitud, s.estado, s.fecha_solicitud, u.id_usuario, u.nombre_usuario FROM solicitudes s INNER JOIN usuarios u ON s.id_usuario = u.id_usuario WHERE s.id_club = %s ORDER BY s.fecha_solicitud DESC """, (id_club,))
+        solicitudes = cursor.fetchall()
+        return render_template("gestionar_solicitudes.html", solicitudes=solicitudes, id_club=id_club)
+    finally:
+        cursor.close()
+        conexion.close()  
+def solicitud_estado_pendiente(id_solicitud, cursor):
+    cursor.execute(""" SELECT estado FROM solicitudes WHERE id_solicitud = %s """, (id_solicitud,))
+    solicitud = cursor.fetchone()
+    return solicitud is not None and solicitud[0] == "pendiente"         
+@app.route("/aceptar-solicitud/<int:id_solicitud>", methods=["POST"])
+def aceptar_solicitud(id_solicitud):
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    conexion = conectar()
+    if conexion is None:
+        return redirect(url_for("clubes"))
+    cursor = conexion.cursor()
+    try:
+        cursor.execute(""" SELECT s.id_usuario, s.id_club, c.id_creador FROM solicitudes s INNER JOIN clubes c ON s.id_club = c.id_club WHERE s.id_solicitud = %s """, (id_solicitud,))
+        solicitud = cursor.fetchone()
+        if solicitud is None or solicitud[2] != session["id_usuario"]:
+            return redirect(url_for("clubes"))
+        if solicitud_estado_pendiente(id_solicitud, cursor):
+            cursor.execute(""" UPDATE solicitudes SET estado = 'aceptada' WHERE id_solicitud = %s """, (id_solicitud,))
+            cursor.execute(""" INSERT IGNORE INTO miembros (id_usuario, id_club) VALUES (%s, %s) """, (solicitud[0], solicitud[1]))
+            conexion.commit()
+        return redirect(url_for("gestionar_solicitudes", id_club=solicitud[1]))
+    finally:
+        cursor.close()
+        conexion.close()  
+@app.route("/rechazar-solicitud/<int:id_solicitud>", methods=["POST"])
+def rechazar_solicitud(id_solicitud):
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    conexion = conectar()
+    if conexion is None:
+        return redirect(url_for("clubes"))
+    cursor = conexion.cursor()
+    try:
+        cursor.execute(""" SELECT s.id_club, c.id_creador FROM solicitudes s INNER JOIN clubes c ON s.id_club = c.id_club WHERE s.id_solicitud = %s """, (id_solicitud,))
+        solicitud = cursor.fetchone()
+        if solicitud is None or solicitud[1] != session["id_usuario"]:
+            return redirect(url_for("clubes"))
+        if solicitud_estado_pendiente(id_solicitud, cursor):
+            cursor.execute(""" UPDATE solicitudes SET estado = 'rechazada' WHERE id_solicitud = %s """, (id_solicitud,))
+            conexion.commit()
+        return redirect(url_for("gestionar_solicitudes", id_club=solicitud[0]))
+    finally:
+        cursor.close()
+        conexion.close()                                      
 if __name__=="__main__":
     app.run(debug=True)

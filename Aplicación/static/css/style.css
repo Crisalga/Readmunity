@@ -464,3 +464,145 @@ h1 {
     margin-top: 12px;
     margin-bottom: 5px;
 }
+
+/*Página de gestión de solicitudes*/
+.pagina-gestionar-solicitudes {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 35px;
+    color: #514239;
+}
+
+.pagina-gestionar-solicitudes h1 {
+    font-family: Georgia, serif;
+    color: #632d3e;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.pagina-gestionar-solicitudes > p {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #514239;
+}
+
+/*Tarjetas individuales de las solicitudes*/
+.tarjeta-solicitud {
+    background-color: #f3e9dc;
+    border: 1px solid #d9bfa3;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 4px 12px rgba(81, 66, 57, 0.08);
+}
+
+.tarjeta-solicitud h2 {
+    font-family: Georgia, serif;
+    color: #632d3e;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.tarjeta-solicitud p {
+    margin: 10px 0;
+}
+
+/*Botones de aceptar y rechazar*/
+.acciones-solicitud {
+    display: flex;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.boton-aceptar, .boton-rechazar {
+    border: none;
+    border-radius: 25px;
+    padding: 11px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s easem transform 0.3s ease;
+}
+
+.boton-aceptar {
+    background-color: #89947a;
+    color: #ffffff;
+}
+
+.boton-rechazar {
+    background-color: #8b1e3f;
+    color: #ffffff;
+}
+
+.boton-aceptar:hover {
+    background-color: #727e64;
+    transform: translateY(-2px);
+}
+
+.boton-rechazar:hover {
+    background-color: #814858;
+    transform: translateY(-2px);
+}
+
+/*Botón para volver a los clubes*/
+.boton-volver {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background-color: #632d3e;
+    color: #ffffff !important;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: backgorund-color 0.3s ease, transform 0.3s ease;
+}
+
+.boton-volver:hover {
+    background-color: #814858;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/*Botón para gestionar solicitudes*/
+.boton-gestionar {
+    display: inline-block;
+    background-color: #632d3e;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 25px;
+    margin-top: 12px;
+    transition: background-color 0.3 ease, transform 0.3 ease;
+}
+
+.boton-gestionar:hover {
+    background-color: #814858;
+    color: #ffffff;
+    transform: translate(-2px);
+}
+
+/*Fondo y contenedor principal de gestión*/
+.pagina-gestionar-solicitudes {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 45px;
+    background-color: #fffcf8;
+    border: 1px solid #d9bfa3;
+    border-radius: 22px;
+    box-shadow: 0 6px 20px rgba(81, 66, 57, 0.10);
+    color: #514239;
+    min-height: 350px;
+}
+
+/*Mensaje cuando no hay solicitudes*/
+.mensaje-sin-solicitudes {
+    background-color: #f3e9dc;
+    border: 1px dashed #b88970;
+    border-radius: 14px;
+    padding: 22px;
+    max-width: 500px;
+    margin: 35px auto !important;
+    text-align: center;
+    color: #632d3e;
+    font-weight: 600;
+}

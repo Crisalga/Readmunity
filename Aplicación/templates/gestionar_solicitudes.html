@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionar solicitudes | Readmunity</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <main class="pagina-gestionar-solicitudes">
+        <h1>Solicitudes de unión</h1>
+        <p>Gestiona las personas que quieren formar parte de tu club.</p>
+        {% if solicitudes %}
+            {% for solicitud in solicitudes %}
+                <article class="acciones-solicitud">
+                    <h2>{{ solicitud.nombre_usuario }}</h2>
+                    <p>Estado: {{ solicitud.estado }}</p>
+                    <p>Fecha de solicitud: {{ solicitud.fecha_solicitud }}</p>
+
+                    {% if solicitud.estado == 'pendiente' %}
+                        <div class="acciones-solicitud">
+                            <form method="POST" action="{{url_for('aceptar_solicitud', id_solicitud=solicitud.id_solicitud)}}">
+                                <button type="submit" class="boton-aceptar">Aceptar</button>
+                            </form>
+                            <form method="POST" action="{{url_for('rechazar_solicitud', id_solicitud=solicitud.id_solicitud)}}">
+                                <button type="submit" class="boton-rechazar">Rechazar</button>
+                            </form>
+                        </div>
+                    {% endif %}    
+                </article>
+            {% endfor %}
+        {% else %}
+            <p class="mensaje-sin-solicitudes">Este club todavía no ha recibido solicitudes.</p>
+        {% endif %}
+        <a href="{{url_for('clubes')}}" class="boton-volver">Volver a los clubes</a>            
+    </main>
+</body>
+</html>
