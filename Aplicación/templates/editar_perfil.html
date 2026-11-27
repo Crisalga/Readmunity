@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar perfil | Readmunity</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <div class="tarjeta-editar-perfil">
+        <h1>Editar mi perfil</h1>
+    
+    {% if error %}
+        <p class="mensaje-error">{{ error }}</p>
+    {% endif %}    
+    <form method="POST" enctype="multipart/form-data">
+        <div class="campo-perfil">
+            <label for="nombre_usuario">Nombre de usuario:</label>
+            <input type="text" id="nombre_usuario" name="nombre_usuario" value="{{ usuario.nombre_usuario}}" required>
+        </div>
+        <div class="campo-perfil">
+            <label for="description">Sobre ti:</label>
+            <textarea id="description" name="description">{{usuario.description or ""}}</textarea>
+        </div>
+        <div class="campo-perfil">
+            <label for="imagen_perfil">Cambiar la imagen del perfil:</label>
+            <input type="file" id="imagen_perfil" name="imagen_perfil" accept="image/*">
+            <small>Formatos permitidos: JPG, PNG, GIF y WEBP. Tamaño máximo 8 MB</small>
+        </div>
+        <button type="submit" class="boton-guardar-perfil">Guardar cambios</button>
+    </form>
+    <a href="{{url_for('perfil')}}" class="boton-volver-perfil">Volver a mi perfil</a>
+    </div>
+</body>
+</html>

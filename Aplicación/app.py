@@ -1,7 +1,26 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from database import conectar 
+from werkzeug.utils import secure_filename
+import os
+import uuid
+from PIL import Image
+from PIL import UnidentifiedImageError
 app = Flask(__name__)
+app.config["UPLOAD_FOLDER"] = "static/img/perfiles"
+app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
+EXTENSIONES_PERMITIDAS = {"png", "jpg", "gif", "webp"}
+def extension_permitida(nombre_archivo):
+    return "." in nombre_archivo and nombre_archivo.rsplit(".", 1)[1].lower() in EXTENSIONES_PERMITIDAS
+def imagen_valida(archivo):
+    try:
+        imagen = Image.open(archivo)
+        imagen.verify()
+        archivo.seek(0)
+        return True
+    except (UnidentifiedImageError, OSError):
+        archivo.seek(0)
+        return False
 app.secret_key = "clave_secreta_readmunity_desarrollo"
 
 @app.route("/")
@@ -66,6 +85,89 @@ def login():
 def logout():
     session.clear()
     return redirect(url_for("inicio")) 
+
+@app.route("/perfil")
+def perfil():
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    conexion = conectar()
+    if conexion is None:
+        return redirect(url_for("inicio"))
+    cursor = conexion.cursor(dictionary=True)
+    try:
+        cursor.execute(""" SELECT id_usuario, nombre_usuario, description, imagen_perfil FROM usuarios WHERE id_usuario = %s """, (session["id_usuario"],))
+        usuario = cursor.fetchone()
+        if usuario is None:
+            return redirect(url_for("inicio"))
+        return render_template("perfil.html", usuario=usuario)
+    finally:
+        cursor.close()
+        conexion.close()
+
+@app.route("/editar-perfil", methods=["GET", "POST"])
+def editar_perfil():
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    conexion = conectar()
+    if conexion is None:
+        return redirect (url_for("inicio"))
+    cursor = conexion.cursor(dictionary=True)
+    try:
+        cursor.execute(""" SELECT nombre_usuario, description, imagen_perfil FROM usuarios WHERE id_usuario = %s """, (session["id_usuario"],))
+        usuario = cursor.fetchone()
+        if usuario is None:
+            return redirect(url_for("inicio"))
+        if request.method == "POST":
+            nombre_usuario = request.form["nombre_usuario"].strip()
+            description = request.form["description"].strip()
+            archivo_imagen = request.files.get("imagen_perfil")
+            nombre_imagen = None
+            ruta_imagen = None
+            
+            if not nombre_usuario:
+                usuario["nombre_usuario"] = nombre_usuario
+                usuario["description"] = description
+                return render_template("editar_perfil.html", usuario=usuario, error="El nombre de usuario es obligatorio.")
+            cursor.execute(""" SELECT id_usuario FROM usuarios WHERE nombre_usuario = %s AND id_usuario != %s """, (nombre_usuario, session["id_usuario"]))
+            usuario_existente = cursor.fetchone()
+            if usuario_existente:
+                usuario["nombre_usuario"] = nombre_usuario
+                usuario["description"] = description
+                return render_template("editar_perfil.html", usuario=usuario, error="Ese nombre de usuario ya está registrado.")
+            if archivo_imagen and archivo_imagen.filename:             
+                if not extension_permitida(archivo_imagen.filename):
+                    usuario["nombre_usuario"] = nombre_usuario
+                    usuario["description"] = description
+                    return render_template("editar_perfil.html", usuario=usuario, error="El formato de imagen no es válido.")
+                if not imagen_valida(archivo_imagen):
+                    usuario["nombre_usuario"] = nombre_usuario
+                    usuario["description"] = description
+                    return render_template("editar_perfil.html", usuario=usuario, error="El archivo seleccionado no es válido.")
+                extension = archivo_imagen.filename.rsplit(".", 1)[1].lower()
+                nombre_imagen = f"{uuid.uuid4().hex}.{extension}"
+                ruta_imagen = os.path.join(app.config["UPLOAD_FOLDER"], nombre_imagen)
+                os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+                archivo_imagen.save(ruta_imagen)
+            if nombre_imagen is None:
+                nombre_imagen = usuario["imagen_perfil"]
+            try:
+                cursor.execute(""" UPDATE usuarios SET nombre_usuario = %s, description = %s, imagen_perfil = %s WHERE id_usuario = %s """, (nombre_usuario, description, nombre_imagen, session["id_usuario"]))
+                conexion.commit()
+            except Exception:
+                conexion.rollback()
+                if ruta_imagen is not None and os.path.exists(ruta_imagen):
+                    os.remove(ruta_imagen)
+                usuario["nombre_usuario"] = nombre_usuario
+                usuario["description"] = description   
+                return render_template("editar_perfil.html", usuario=usuario, error="No se han podido guardar los cambios. Inténtalo de nuevo. ")
+                
+            session["nombre_usuario"] = nombre_usuario
+            return redirect(url_for("perfil"))
+            
+        return render_template("editar_perfil.html", usuario=usuario)
+    finally:
+        cursor.close()
+        conexion.close()
 
 @app.route("/clubes")
 def clubes():

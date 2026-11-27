@@ -3,7 +3,7 @@ Cozy, literario, vintage
 */
 /*Colores principales*/
 :root {
-    --Crema: #F3E9DC;
+    --crema: #F3E9DC;
     --beige: #D9BFA3;
     --terracota: #B88970;
     --salvia: #89947A;
@@ -21,17 +21,48 @@ body {
     margin: 0;
     padding: 0;
 }
-/*Cabecera*/
+/*Cabecera principal*/
 header {
-    padding: 25px 7%;
-    border-bottom: 1px solid var(--beige);
+    background-color: var(--burgundy);
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-sizing: border-box;
 }
 /*Logotipo*/
 .logo {
-    color: var(--burgundy);
+    color: var(--crema);
     font-size: 28px;
     font-weight: bold;
     letter-spacing: 1px;
+}
+/*Navegación de la cabecera*/
+.navegacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+/*Botones de navegación*/
+.boton-nav {
+    display: inline-block;
+    background-color: var(--rosa-empolvado);
+    color: var(--crema);
+    padding: 10px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 15px;
+    transition: background-color 0.3 ease;
+}
+/*Efecto al pasar el ratón*/
+.boton-nav:hover {
+    background-color: var(--vino);
+    color: var(--crema);
 }
 /*Portada principal*/
 main {
@@ -605,4 +636,235 @@ h1 {
     text-align: center;
     color: #632d3e;
     font-weight: 600;
+}
+
+/*Página de perfil del usuario*/
+/*Fotografía de perfil con marco redondo*/
+.foto-perfil {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+/*Tarjeta principal del perfil*/
+.tarjeta-perfil {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(81, 66, 57, 0.12);
+    text-align: center;
+}
+/*Información del perfil*/
+.datos-perfil {
+    margin-top: 20px;
+}
+.datos-perfil h2 {
+    color: var(--burgundy);
+    margin-bottom: 10px;
+}
+.datos-perfil p {
+    color: var(--cafe);
+    line-height: 1.6;
+}
+/*Botones de las acciones del perfil*/
+.acciones-perfil {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+.acciones-perfil a {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: var(--burgundy);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: background-color 0.3 ease;
+}
+.acciones-perfil a:hover {
+    background-color: var(--vino);
+}
+
+/*Página de edición del perfil*/
+/*Tarjeta principal de edición*/
+.tarjeta-editar-perfil {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(81, 66, 57, 0.12);
+    text-align: center;
+}
+.tarjeta-editar-perfil h1 {
+    color: var(--burgundy);
+    margin-bottom: 30px;
+}
+/*Campos del formulario de edición*/
+.campo-perfil {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 22px;
+    gap: 8px;
+}
+.campo-perfil label {
+    color: var(--cafe);
+    font-weight: bold;
+}
+.campo-perfil input, .campo-perfil textarea {
+    padding: 12px;
+    border: 1px solid var(--beige);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--cafe);
+    background-color: #fffcf8;
+    box-sizing: border-box;
+    width: 100%;
+
+}
+/*Área de la descripción*/
+.campo-perfil textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+/*Selector de imagen*/
+.campo-perfil input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+/*Texto de ayuda*/
+.campo-perfil small {
+    color: var(--terracota);
+    font-size: 13px;
+    line-height: 1.5;
+}
+/*Botón para guardar los cambios*/
+.boton-guardar-perfil {
+    padding: 13px 28px;
+    background-color: var(--burgundy);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3 ease;
+}
+.boton-guardar-perfil:hover {
+    background-color: var(--vino);
+}
+/*Botón para volver al perfil*/
+.boton-volver-perfil {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 24px;
+    background-color: var(--beige);
+    color: var(--cafe);
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: barckground-color 0.3 ease;
+}
+.boton-volver-perfil:hover {
+    background-color: var(--terracota);
+    color: white;
+}
+/*Adaptación de la cabecera a pantallas pequeñas*/
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 5%;
+    }
+    .navegacion {
+        width: 100%;
+    }
+    .boton-nav {
+        text-align: center;
+    }
+}
+/*Adaptación de la portada a móviles*/
+@media (max-width: 768px) {
+    main {
+        padding: 60px 20px;
+    }
+    h1 {
+        font-size: 36px;
+    }
+    .subtitulo {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+    .descripcion {
+        font-size: 16px;
+    }
+}
+/*Adpatación de la página de clubes a móviles*/
+@media (max-width: 768px) {
+    .pagina-clubes {
+        padding: 30px 5%;
+    }
+    .pagina-clubes > h1 {
+        font-size: 1.8rem;
+    }
+    .lista-clubes {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .tarjeta-club {
+        padding: 20px;
+    }
+}
+/*Adaptación de la página de creación de clubes a móviles*/
+@media (max-width: 768px) {
+    .pagina-crear-club {
+        padding: 30px 5%;
+    }
+    .pagina-crear-club h1 {
+        font-size: 1.8rem;
+    }
+    .pagina-crear-club form {
+        padding: 20px;
+    }
+}
+/*Adaptación del perfil a móviles*/
+@media (max-width: 768px) {
+    .tarjeta-perfil {
+        width: 90%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    .datos-perfil h2 {
+        overflow-wrap: break-word;
+    }
+}
+/*Adaptación de la edición de perfil a móviles*/
+@media (max-width: 768px) {
+    .tarjeta-editar-perfil {
+        width: 90%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+}
+/*Adaptación del registro a móviles*/
+@media (max-width: 768px){
+    .tarjeta-registro {
+        padding: 20px;
+    }
+    .contenedor-registro form {
+        padding: 20px;
+    }
+    .campo input {
+        font-size: 16px;
+    }
 }
