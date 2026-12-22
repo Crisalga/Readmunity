@@ -173,13 +173,31 @@ def editar_perfil():
 def clubes():
     conexion = conectar()
 
+    #Recuperamos los criterios de búsqueda y filtrado.
+    busqueda = request.args.get("busqueda", "").strip()
+    tematica = request.args.get("tematica", "").strip()
+
     if conexion is None:
-        return render_template("clubes.html", clubes=[], error="No se ha podido conectar con la base de datos.")
+        return render_template("clubes.html", clubes=[], error="No se ha podido conectar con la base de datos.", busqueda=busqueda, tematica_seleccionada=tematica)
     cursor = conexion.cursor(dictionary=True)
     try:
-        cursor.execute(""" SELECT c.id_club, c.id_creador, c.nombre, c.descripcion, c.tematica, COUNT(DISTINCT m.id_miembro) AS numero_miembros, s.estado AS estado_solicitud FROM clubes c LEFT JOIN miembros m ON c.id_club = m.id_club LEFT JOIN solicitudes s ON c.id_club = s.id_club AND s.id_usuario = %s GROUP BY c.id_club, c.id_creador, c.nombre, c.descripcion, c.tematica, s.estado ORDER BY c.nombre """, (session.get("id_usuario"),))
-        lista_clubes = cursor.fetchall()
-        return render_template("clubes.html", clubes=lista_clubes)
+        consulta = """
+         SELECT c.id_club, c.id_creador, c.nombre, c.descripcion, c.tematica, COUNT(DISTINCT m.id_miembro) AS numero_miembros, s.estado AS estado_solicitud FROM clubes c LEFT JOIN miembros m ON c.id_club = m.id_club LEFT JOIN solicitudes s ON c.id_club = s.id_club AND s.id_usuario = %s WHERE 1=1 """
+        parametros = [session.get("id_usuario")]
+        #Aplicamos la búsqueda por nombre si se ha introducido texto.
+        if busqueda:
+            consulta += " AND c.nombre LIKE %s" 
+            parametros.append(f"%{busqueda}%")
+        #Aplicamos el filtro por temática si se ha seleccionado una.
+        if tematica:
+            consulta += " AND c.tematica = %s" 
+            parametros.append(tematica)
+        consulta += """
+        GROUP BY c.id_club, c.id_creador, c.nombre, c.descripcion, c.tematica, s.estado ORDER BY c.nombre"""
+        cursor.execute(consulta, tuple(parametros))
+        lista_clubes = cursor.fetchall()    
+        
+        return render_template("clubes.html", clubes=lista_clubes, busqueda=busqueda, tematica_seleccionada=tematica)
     finally:
         cursor.close()
         conexion.close()
@@ -192,6 +210,9 @@ def crear_club():
         nombre= request.form["nombre"].strip()
         descripcion= request.form["descripcion"].strip()
         tematica= request.form["tematica"].strip()
+        tematicas_permitidas = ["Aventuras y acción", "Fantasía", "Thriller", "Terror", "Ciencia ficción", "No ficción", "Ficción histórica"]
+        if tematica not in tematicas_permitidas:
+            return render_template("crear_club.html", error="Debes seleccionar una temática válida")
         if not nombre or not tematica:
             return render_template("crear_club.html", error="El nombre y la temática son obligatorios.")
         conexion = conectar()

@@ -322,6 +322,81 @@ h1 {
     margin-bottom: 40px;
 }
 
+/*Formulario de búsqueda y filtrado de clubes*/
+.formulario-busqueda {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid var(--beige);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(81, 66, 57, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/*Etiquetas del buscador*/
+.formulario-busqueda label {
+    width: 100%;
+    color: var(--burgundy);
+    font-weight: bold;
+}
+
+/*Campos de búsqueda y selección*/
+.formulario-busqueda input,
+.formulario-busqueda select {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid var(--beige);
+    border-radius: 8px;
+    background-color: #fffcf8;
+    color: var(--cafe);
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/*Efecto al seleccionar un campo*/
+.formulario-busqueda input:focus,
+.formulario-busqueda select:focus {
+    outline: none;
+    border-color: var(--vino);
+    box-shadow: 0 0 5px rgba(129, 72, 88, 0.2);
+}
+
+/*Botón de búsqueda*/
+.formulario-busqueda button {
+    padding: 12px 25px;
+    background-color: var(--burgundy);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/*Efecto del botón*/
+.formulario-busqueda button:hover {
+    background-color: var(--vino);
+}
+
+/*Enlace para limpiar los filtros*/
+.formulario-busqueda a {
+    color: var(--vino);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.formulario-busqueda a:hover {
+    color: var(--burgundy);
+    text-decoration: underline;
+}
+
 /*Lista de clubes*/
 .lista-clubes {
     display: grid;
@@ -404,7 +479,8 @@ h1 {
 }
 
 .pagina-crear-club input,
-.pagina-crear-club textarea {
+.pagina-crear-club textarea,
+.pagina-crear-club select {
     width: 100%;
     padding: 12px;
     margin-bottom: 20px;

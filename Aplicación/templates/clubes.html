@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clubes de lectura | Readmunity</title>
     <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+
 </head>
 <body>
     <main class="pagina-clubes">
         <h1>Descubre nuestros clubes de lectura</h1>
         <p>Encuentra un lugar para compartir tus historias favoritas</p>
+        <form method="GET" action="{{url_for('clubes')}}" class="formulario-busqueda">
+            <label for="busqueda">Buscar club por nombre</label>
+            <input type="text" id="busqueda" name="busqueda" placehoder="Escribe el nombre de un club..." value="{{ busqueda}}">
+            <label for="tematica">Filtrar por temática</label>
+            <select id="tematica" name="tematica">
+                <option value="">Todas las temáticas</option>
+                <option value="Aventuras y acción" {% if tematica_seleccionada == "Aventuras y acción" %}selected{% endif %}>Aventuras y acción</option>
+                <option value="Fantasía" {% if tematica_seleccionada == "Fantasía" %}selected{% endif %}>Fantasía</option>
+                <option value="Thriller" {% if tematica_seleccionada == "Thriller" %}selected{% endif %}>Thriller</option>
+                <option value="Terror" {% if tematica_seleccionada == "Terror" %}selected{% endif %}>Terror</option>
+                <option value="Ciencia ficción" {% if tematica_seleccionada == "Ciencia ficción" %}selected{% endif %}>Ciencia ficción</option>
+                <option value="No ficción" {% if tematica_seleccionada == "No ficción" %}selected{% endif %}>No ficción</option>
+                <option value="Ficción histórica" {% if tematica_seleccionada == "Ficción histórica" %}selected{% endif %}>Ficción histórica</option>
+            </select>
+            <button type="submit">Buscar</button>
+            <a href="{{ url_for('clubes')}}">Limpiar filtros</a>
+        </form>
         <section class="lista-clubes">
             <!--Aquí se mostrarán los clubes procedentes de MySQL-->
             {% if error %}
@@ -48,7 +66,11 @@
                     </article>
                 {% endfor %}
             {% else %}
-                <p>Todavía no hay clubes disponibles.</p>
+                {% if busqueda or tematica_seleccionada %}
+                    <p>No se han encontrado clubes con los criterios seleccionados</p>
+                {% else %}
+                    <p>Todavía no hay clubes disponibles.</p>
+                {% endif %}        
             {% endif %}                
         </section>
         <a href="{{url_for('inicio')}}">Volver al inicio</a>

@@ -25,12 +25,16 @@
                 rows="4"
             ></textarea>
             <label for="tematica">Temática</label>
-            <input
-                type="text"
-                id="tematica"
-                name="tematica"
-                maxlength="100"
-                required>
+            <select id="tematica" name="tematica" required>
+                <option value="" disabled selected>Selecciona una temática</option>
+                <option value="Aventuras y acción">Aventuras y acción</option>
+                <option value="Fantasía">Fantasía</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Terror">Terror</option>
+                <option value="Ciencia ficción">Ciencia ficción</option>
+                <option value="No ficción">No ficción</option>
+                <option value="Ficción histórica">Ficción histórica</option>
+            </select>
             <button type="submit">Crear tu madriguera</button>            
         {% if mensaje %}
             <p class="mensaje-exito">{{ mensaje }}</p>
