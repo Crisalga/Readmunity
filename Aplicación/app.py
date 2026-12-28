@@ -250,10 +250,34 @@ def solicitar_unirse(id_club):
         if solicitud is None:
             cursor.execute(""" INSERT INTO solicitudes (id_usuario, id_club) VALUES (%s, %s) """, (session["id_usuario"], id_club))
             conexion.commit()
+        elif solicitud[1] == "abandonada":
+            cursor.execute(""" UPDATE solicitudes SET estado = 'pendiente', fecha_solicitud = CURRENT_TIMESTAMP WHERE id_solicitud = %s """, (solicitud[0],))
+            conexion.commit()     
         return redirect(url_for("clubes"))
     finally:
         cursor.close()
         conexion.close()
+@app.route("/abandonar-club/<int:id_club>", methods=["POST"])
+def abandonar_club(id_club):
+    if "id_usuario" not in session:
+        return redirect(url_for('login'))
+    conexion = conectar()
+    if conexion is None:
+        return redirect(url_for("clubes"))
+    cursor = conexion.cursor()
+    try:
+        cursor.execute(""" SELECT id_miembro FROM miembros WHERE id_usuario = %s AND id_club = %s """, (session["id_usuario"], id_club))
+        miembro = cursor.fetchone()
+        if miembro is None:
+            return redirect(url_for("clubes"))
+        cursor.execute(""" DELETE FROM miembros WHERE id_usuario = %s AND id_club = %s """, (session["id_usuario"], id_club))
+        cursor.execute(""" UPDATE solicitudes SET estado = 'abandonada' WHERE id_usuario = %s AND id_club = %s AND estado = 'aceptada' """, (session["id_usuario"], id_club))
+        conexion.commit()
+        return redirect(url_for("clubes"))
+    finally:
+        cursor.close()
+        conexion.close()
+
 @app.route("/gestionar-solicitudes/<int:id_club>")
 def gestionar_solicitudes(id_club):
     if "id_usuario" not in session:

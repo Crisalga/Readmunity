@@ -47,6 +47,9 @@
                         <p class="estado-solicitud estado-pendiente">Esperando aprobación</p>
                     {% elif club.estado_solicitud == 'aceptada' %}
                         <p class="estado-solicitud estado-aceptada">¡Bienvenido/a a esta madriguera lectora! Tenemos café, té y mantas esperando.</p>
+                        <form method="POST" action="{{url_for('abandonar_club', id_club=club.id_club)}}" onsubmit="return confirm('¿Estás seguro/a de que quieres abandonar este club? Tendrás que solicitar de nuevo tu incorporación si cambias de opinión.')">
+                            <button type="submit" class="boton-abandonar">Abandonar club</button>
+                        </form>
                     {% elif club.estado_solicitud == 'rechazada' %}
                         <p class="estado-solicitud estado-rechazada">Lo siento, tu solicitud ha sido rechazada.</p>
                     {% else %}

@@ -688,6 +688,26 @@ h1 {
     transform: translate(-2px);
 }
 
+/*Botón para abandonar un club*/
+.boton-abandonar {
+    background-color: #f3e9dc;
+    color: #814858;
+    border: 1px solid #814858;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: all 0.3 ease;
+
+}
+
+.boton-abandonar:hover {
+    background-color: #814858;
+    color: #f3e9dc;
+}
+
 /*Fondo y contenedor principal de gestión*/
 .pagina-gestionar-solicitudes {
     max-width: 850px;
