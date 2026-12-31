@@ -964,3 +964,38 @@ h1 {
         font-size: 16px;
     }
 }
+
+/*Cabecera de la página Mis clubes*/
+.cabecera-mis-clubes {
+    background-color: var(--burgundy);
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.cabecera-mis-clubes h1 {
+    color: var(--crema);
+    margin-bottom: 20px;
+}
+
+.navegacion-mis-clubes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.navegacion-mis-clubes a {
+    display: inline-block;
+    background-color: var(--rosa-empolvado);
+    color: var(--burgundy);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: backgorund-color 0.3 ease;
+}
+
+.navegacion-mis-clubes a:hover {
+    background-color: var(--beige);
+}

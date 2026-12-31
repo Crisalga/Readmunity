@@ -104,6 +104,22 @@ def perfil():
         cursor.close()
         conexion.close()
 
+@app.route("/mis-clubes")
+def mis_clubes():
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    conexion = conectar()
+    if conexion is None:
+        return redirect(url_for("inicio"))
+    cursor = conexion.cursor(dictionary=True)
+    try:
+        cursor.execute(""" SELECT c.id_club, c.nombre, c.descripcion, c.tematica FROM clubes c INNER JOIN miembros m ON c.id_club = m.id_club WHERE m.id_usuario = %s ORDER BY c.nombre """, (session["id_usuario"],))
+        lista_clubes = cursor.fetchall()
+        return render_template("mis_clubes.html", clubes=lista_clubes)
+    finally:
+        cursor.close()
+        conexion.close()
+
 @app.route("/editar-perfil", methods=["GET", "POST"])
 def editar_perfil():
     if "id_usuario" not in session:

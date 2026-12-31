@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis clubes | Readmunity</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <header class="cabecera-mis-clubes">
+        <h1>Mis clubes de lectura</h1>
+        <nav class="navegacion-mis-clubes">
+            <a href="{{url_for('inicio')}}">Inicio</a>
+            <a href="{{url_for('clubes')}}">Explorar clubes</a>
+            <a href="{{url_for('perfil')}}">Mi perfil</a>
+        </nav>
+    </header>
+    <main class="pagina-mis-clubes">
+        <h2>Mis espacios de lectura</h2>
+        {% if clubes %}
+            <section class="lista-mis-clubes">
+                {% for club in clubes %}
+                    <article class="tarjeta-club">
+                        <h3>{{club.nombre}}</h3>
+                        <p><strong>Temática:</strong> {{club.tematica}}</p>
+                        <p>{{club.descripcion}}</p>
+                    </article>
+                {% endfor %}    
+            </section>
+        {% else %}
+            <p class="mensaje-sin-clubes">
+                Todavía no perteneces a ningún club de lectura. 
+                ¡Explora nuestros clubes y encuentra tu próximo rincón lector!
+            </p>
+        {% endif %}        
+    </main>
+</body>
+</html>
